@@ -1,52 +1,47 @@
 ---
 permalink: /
-title: "About me"
-excerpt: "About me"
+title: "Nicolas Larue"
+description: "Nicolas Larue is a machine learning researcher working on deepfake detection, model evaluation and continual learning."
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
+featured_publications:
+  - /publication/2023-10-02-seeable
+  - /publication/2026-ctrue
+  - /publication/2026-rcr
 ---
 
-I am a final-year PhD candidate in Machine Learning, jointly trained between ETIS Lab, CY Cergy Paris University / ENSEA / CNRS, France, and the Computer Vision Laboratory at the University of Ljubljana, Slovenia, through the [EUTOPIA](https://eutopia-university.eu/) co-tutelle programme.
+I am a machine learning researcher in Paris. I study how vision models handle new types of deepfakes and how classifiers learn new classes without forgetting old ones.
 
-I am supervised by [Prof. Dr. Peter Peer](https://scholar.google.fr/citations?&user=-h43hWoAAAAJ), [Prof. Dr. Vassilis Christophides](https://scholar.google.fr/citations?user=MdUjsa8AAAAJ&oi=sra), [Assoc. Prof. Dr. Vitomir Štruc](https://scholar.google.fr/citations?user=kr52cmAAAAAJ&oi=sra), and [Assoc. Prof. Dr. Son Vu](https://scholar.google.fr/citations?user=Fw14qXwAAAAJ&oi=ao).
+I defended my joint PhD in October 2026 at CY Cergy Paris Université and the University of Ljubljana. Open to relocation.
 
-My research focuses on generative AI robustness, synthetic-media detection, self-supervised and contrastive representation learning, model evaluation under distribution shift, and efficient neural architectures. I am especially interested in building evaluation pipelines and learning systems that remain reliable beyond narrow benchmark settings.
+<ul class="research-links" aria-label="Profile links">
+  <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
+  <li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
+  <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+  <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+</ul>
 
-I have published work at CVPR, ICCV, and BMVC. My recent projects include SeeABLE, a contrastive learning framework for exposing deepfakes; QN-Mixer, an optimization-inspired neural architecture for sparse-view CT reconstruction; and SSD, a neural-collapse-inspired approach to contrastive continual learning.
+<section class="research-highlights" aria-labelledby="selected-research">
+  <h2 id="selected-research">Selected Research</h2>
+  {% for path in page.featured_publications %}
+    {% assign paper = site.publications | where: "url", path | first %}
+    {% if paper %}
+      <article class="research-highlight">
+        <h3><a href="{{ paper.url | relative_url }}">{{ paper.short_title | escape }}</a></h3>
+        <span class="research-highlight__venue">{{ paper.venue | escape }}{% assign year = paper.date | date: '%Y' %}{% unless paper.venue contains year %} {{ year }}{% endunless %}</span>
+        <p>{{ paper.highlight | escape }}</p>
+        <ul class="research-links" aria-label="{{ paper.short_title | escape }} resources">
+          <li><a href="{{ paper.paperurl }}">Paper<span class="sr-only">: {{ paper.short_title | escape }}</span></a></li>
+          {% if paper.codeurl %}<li><a href="{{ paper.codeurl }}">Code<span class="sr-only">: {{ paper.short_title | escape }}</span></a></li>{% endif %}
+        </ul>
+      </article>
+    {% endif %}
+  {% endfor %}
+  <p class="research-highlights__all"><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</section>
 
-I am currently interested in research scientist, research engineer, and machine learning roles involving AI safety evaluations, model robustness, multimodal systems, generative AI, quantitative machine learning, and reliable AI systems.
+## Where deepfake datasets overlap
 
-Before joining the PhD, I received an engineering degree from ENSEA, École nationale supérieure de l'électronique et de ses applications, with a specialization in Computer Science, Systems, Artificial Intelligence, and Big Data.
-
-## News
-
-- **2024:** QN-Mixer accepted at CVPR 2024.
-- **2024:** SSD accepted at BMVC 2024.
-- **2023:** SeeABLE accepted at ICCV 2023.
-
-## Selected Projects
-
-### Unified Deepfake Evaluation Framework
-
-Private research framework for standardized deepfake evaluation across datasets. It manages dataset manifests, video frame extraction with ffmpeg, detector interfaces, PyTorch loaders, data augmentation, and frame/video-level metrics such as accuracy and AUROC.
-
-### QN-Mixer
-
-Project page for CVPR 2024 work on sparse-view CT reconstruction.  
-[Project page](https://towzeur.github.io/QN-Mixer/)
-
-### Gym Abalone
-
-OpenAI Gym-style reinforcement learning environment for the board game Abalone.  
-[GitHub](https://github.com/towzeur/gym-abalone)
-
-## Publications
-
-{% include base_path %}
-
-{% assign sorted = site.publications | reverse %}
-{% for post in sorted %}
-  {% include archive-single.html %}
-{% endfor %}
+[Deepfake dataset provenance]({{ '/posts/2022/10/deepfakes-datasets/' | relative_url }}): I traced 1,540 altered variants in a DeeperForensics subset to 140 original source clips.
