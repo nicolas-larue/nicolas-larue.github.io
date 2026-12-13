@@ -39,3 +39,52 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
+
+/* Compact research highlights on the homepage. */
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3em 1em;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.15em;
+}
+
+.research-links li {
+  margin: 0;
+}
+
+.research-links a {
+  font-weight: 600;
+}
+
+.research-highlight {
+  padding: .8em 0;
+  border-top: 1px solid #dfe3e8;
+}
+
+.research-highlight h3 {
+  display: inline;
+  margin: 0;
+  font-size: 1em;
+}
+
+.research-highlight__venue {
+  display: inline-block;
+  margin-inline-start: .55em;
+  color: #4b5563;
+  font-size: .82em;
+}
+
+.research-highlight p {
+  margin: .28em 0 .4em;
+}
+
+.research-highlight .research-links {
+  margin: 0;
+  font-size: .85em;
+}
+
+.research-highlights__all {
+  margin-top: .5em;
+}

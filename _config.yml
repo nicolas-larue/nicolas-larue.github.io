@@ -10,7 +10,7 @@ locale: "en-US"
 title: "Nicolas Larue"
 title_separator: "-"
 name: &name "Nicolas Larue"
-description: &description "Final-year PhD Candidate in Machine Learning — Generative AI Robustness, Model Evaluation, Self-Supervised Learning, Computer Vision"
+description: &description "Machine learning researcher | Computer vision, model evaluation and continual learning"
 url: https://nicolas-larue.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl: "" # the subpath of your site, e.g. "/blog"
 repository: "nicolas-larue/nicolas-larue.github.io"
@@ -80,8 +80,8 @@ analytics:
 author:
   name: "Nicolas Larue"
   avatar: "profile.png"
-  bio: "Final-year PhD Candidate in Machine Learning — Generative AI Robustness, Model Evaluation, Self-Supervised Learning, Computer Vision"
-  location: "Paris / Cergy, France"
+  bio: "Machine learning researcher | Computer vision, model evaluation and continual learning"
+  location: "Paris, France"
   employer: 
   pubmed:
   #pubmed: "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
